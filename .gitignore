@@ -1,0 +1,20 @@
+# Ignore database files
+db.sqlite3
+mydb.sqlite3
+kidkinder/db.sqlite3
+kidkinder/mydb.sqlite3
+
+# Ignore uploaded media files
+/media/
+
+# Ignore Python cache files
+__pycache__/
+
+# Ignore virtual environments
+venv/
+env/
+
+# Ignore system files
+*.log
+.vscode/
+.idea/
