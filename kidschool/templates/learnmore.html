@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container-fluid bg-primary mb-5">
+    <div class="d-flex flex-column align-items-center justify-content-center" style="min-height:300px;">
+        <h3 class="display-4 font-weight-bold text-white">Learn More</h3>
+        <div class="d-inline-flex text-white">
+            <p class="m-0"><a class="text-white" href="{% url 'home' %}">Home</a></p>
+            <p class="m-0 px-2">/</p>
+            <p class="m-0">Learn More</p>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <h2 class="mb-4">Welcome to KidKinder</h2>
+            <p>
+                At <strong>KidKinder</strong>, we believe every child deserves a joyful start to their education.  
+                Our preschool program combines learning, play, and creativity in a safe, nurturing environment.  
+                We focus on building confidence, curiosity, and social skills that prepare children for lifelong success.
+            </p>
+            <p>
+                With a team of experienced teachers and a child-centered curriculum, KidKinder is more than a school —  
+                it’s a place where children discover their passions and parents find peace of mind.
+            </p>
+        </div>
+        <div class="col-lg-6">
+            <img src="{% static 'images/about-1.jpg' %}" alt="About KidKinder" class="img-fluid rounded shadow">
+        </div>
+    </div>
+</div>
+<!-- Vision & Mission -->
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h2>Our Vision & Mission</h2>
+    <p>Guiding little learners toward a bright future.</p>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <h4>🌟 Our Vision</h4>
+      <p>
+        To be a leading preschool that inspires young minds through creativity, compassion, and confidence.
+      </p>
+    </div>
+    <div class="col-md-6">
+      <h4>🎯 Our Mission</h4>
+      <p>
+        To provide a joyful learning environment where children develop academic, social, and emotional skills 
+        through play, exploration, and discovery.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Why Choose KidKinder -->
+<div class="container py-5 bg-light">
+  <div class="text-center mb-5">
+    <h2>Why Choose KidKinder?</h2>
+    <p>We make the first step of education exciting and meaningful.</p>
+  </div>
+  <div class="row text-center">
+    <div class="col-md-4 mb-4">
+      <i class="fas fa-chalkboard-teacher fa-3x text-primary mb-3"></i>
+      <h5>Qualified Teachers</h5>
+      <p>Our caring teachers bring knowledge, creativity, and love into every classroom activity.</p>
+    </div>
+    <div class="col-md-4 mb-4">
+      <i class="fas fa-book-open fa-3x text-success mb-3"></i>
+      <h5>Play-Based Curriculum</h5>
+      <p>We blend play and learning to help children build curiosity and problem-solving skills.</p>
+    </div>
+    <div class="col-md-4 mb-4">
+      <i class="fas fa-child fa-3x text-warning mb-3"></i>
+      <h5>Safe & Caring Environment</h5>
+      <p>Our preschool ensures safety, comfort, and a welcoming atmosphere for every child.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Call to Action -->
+<div class="container text-center py-5">
+  <h2>Join the KidKinder Family</h2>
+  <p>Give your child a joyful start to education with KidKinder Preschool.</p>
+  <a href="{% url 'students_add' %}" class="btn btn-primary px-4 py-2">Apply for Admission</a>
+</div>
+
+{% endblock %}

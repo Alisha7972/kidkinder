@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Booking Admission</h2>
+<form method="post" action="{% url 'book_now' %}">
+  {% csrf_token %}
+  <div class="form-group">
+    <input type="text" name="name" class="form-control border-0 p-4" placeholder="Your Name" required>
+  </div>
+
+  <div class="form-group">
+    <input type="email" name="email" class="form-control border-0 p-4" placeholder="Your Email" required>
+  </div>
+
+  <div class="form-group">
+    <select name="class_name" class="custom-select border-0 px-4" style="height: 47px" required>
+      <option value="">Select A Class</option>
+      <option value="Drawing">Drawing Class</option>
+      <option value="Language">Language Learning</option>
+      <option value="Science">Basic Science</option>
+    </select>
+  </div>
+
+  <div>
+    <button class="btn btn-secondary btn-block border-0 py-3" type="submit" style="margin-left: 0px;">
+      Book Now
+    </button>
+  </div>
+</form>
+
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Header Start -->
+<div class="container-fluid bg-primary mb-5">
+  <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+    <h3 class="display-3 font-weight-bold text-white">Blogs</h3>
+    <div class="d-inline-flex text-white">
+      <p class="m-0"><a class="text-white" href="">Home</a></p>
+      <p class="m-0 px-2">/</p>
+      <p class="m-0">Blog Detail</p>
+    </div>
+  </div>
+</div>
+<!-- Header End -->
+
+<!-- Blog List Start -->
+<div class="container py-5">
+  <div class="row pt-5">
+    <div class="col-lg-8">
+
+      {% for blog in blogs %}
+      <div class="mb-5">
+        <!-- Blog Title and Meta -->
+        <h1 class="mb-3">{{ blog.title }}</h1>
+        <div class="d-flex mb-3">
+          <p class="mr-3"><i class="fa fa-user text-primary"></i> {{ blog.author }}</p>
+          <p class="mr-3"><i class="fa fa-calendar text-primary"></i> {{ blog.created_at|date:"d M Y" }}</p>
+        </div>
+
+        <!-- Blog Image -->
+        {% if blog.image %}
+        <img class="img-fluid rounded w-100 mb-4"
+        src="{% static 'images/blog-' %}{{ blog.id }}.jpg"
+        alt="{{ blog.title }}">
+
+     
+        {% endif %}
+
+        <!-- Blog Content -->
+        <p>{{ blog.content }}</p>
+
+        <!-- Comments Section -->
+        <div class="mb-4">
+          <h4 class="mb-3">{{ blog.comments.count }} Comments</h4>
+
+          {% for comment in blog.comments.all %}
+          <div class="media mb-3">
+            <img src="{% static 'images/user.jpg' %}" alt="User" class="img-fluid rounded-circle mr-3 mt-1" style="width: 45px">
+            <div class="media-body">
+              <h6>{{ comment.name }} <small><i>{{ comment.created_at|date:"d M Y H:i" }}</i></small></h6>
+              <p>{{ comment.message }}</p>
+            </div>
+          </div>
+          {% empty %}
+          <p>No comments yet. Be the first!</p>
+          {% endfor %}
+        </div>
+
+        <!-- Comment Form -->
+        <div class="bg-light p-4 mb-5">
+          <h4 class="mb-3">Leave a comment</h4>
+          <form method="post" action="{% url 'blog_page' %}">
+            {% csrf_token %}
+            {{ comment_form.as_p }}
+            <input type="hidden" name="blog_id" value="{{ blog.id }}">
+            <button type="submit" class="btn btn-primary px-3">Submit Comment</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</div>
+<!-- Blog List End -->
+
+{% endblock %}

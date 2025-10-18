@@ -1,0 +1,409 @@
+/* ✅ General Page Styling */
+body {
+  
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #000;
+}
+
+/* ✅ Sidebar Styling */
+.sidebar {
+  background: #ffffff;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  width: 250px;
+  flex-shrink: 0;
+}
+
+/* ✅ Headings */
+h1, h2, h3, caption {
+  color: #2a3c5e; /* dark blue heading color */
+  font-weight: bold;
+}
+
+/* ✅ Table Styling */
+.result-table,
+.team2-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  margin-top: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+  table-layout: auto;
+}
+
+.result-table th,
+.result-table td,
+.team2-table th,
+.team2-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border: 1px solid #ddd;
+  color: #000;
+  white-space: nowrap;
+}
+
+.result-table th {
+  background: #f0f0f0;
+  font-weight: 600;
+}
+
+.result-table tr:nth-child(even),
+.team2-table tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.result-table tr:hover,
+.team2-table tr:hover {
+  background: #f5f5f5;
+}
+
+.team2-table th {
+  font-size: 1.05rem;
+}
+
+.team2-table .name-link {
+  color: #2a3c5e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.team2-table .name-link:hover {
+  text-decoration: underline;
+  color: #1d2b45;
+}
+
+/* ✅ Buttons */
+.addlink,
+.changelink,
+.button.add-button {
+  background: white;
+  color: black !important;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.addlink:hover,
+.changelink:hover,
+.button.add-button:hover {
+  background: #1f2d44;
+}
+
+.add-button {
+  background-color: #4caf50;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.add-button:hover {
+  background-color: #45a049;
+}
+
+.add-button1 {
+  background-color: #747474;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* ✅ Layout */
+.dashboard-container {
+  display: flex;
+  min-height: 80vh;
+  background: #f8f9fa;
+}
+
+.content-area {
+  flex: 1;
+  background: white;
+  /* padding: 590px; */
+  border-left: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  margin-left: 26px;
+  width:700%;
+}
+
+/* ✅ Force table to stretch fully */
+.content-area table.result-table {
+  width: 514% !important;
+  table-layout: fixed; /* makes columns expand to fill full width */
+  border-collapse: collapse;
+}
+
+/* ✅ Make each cell share equal space */
+.content-area table.result-table th,
+.content-area table.result-table td {
+  width: 25%; /* 4 columns -> each 25% of full width */
+  text-align: left;
+  padding: 10px;
+  white-space: normal; /* allow wrapping */
+}
+
+
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  width: 285%;
+}
+
+/* ✅ Breadcrumbs */
+div.breadcrumbs {
+  background: var(--breadcrumbs-bg);
+  padding: 10px 40px;
+  border: none;
+  color: var(--breadcrumbs-fg);
+  text-align: left;
+}
+
+div.breadcrumbs a {
+  color: var(--breadcrumbs-link-fg);
+}
+
+div.breadcrumbs a:focus, div.breadcrumbs a:hover {
+  color: var(--breadcrumbs-fg);
+}
+
+/* ✅ Forms */
+.styled-form,
+.edit-form {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 40px;
+  margin-top: 20px;
+  border-radius: 6px;
+  max-width: 700px;
+  width: 100%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.form-row,
+.edit-form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.form-row label,
+.edit-form-row label {
+  flex: 0 0 120px;
+  font-weight: bold;
+  color: #444;
+}
+
+.form-row input,
+.form-row textarea,
+.edit-form-row input,
+.edit-form-row textarea {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  background: #fff;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.form-row input:focus,
+.form-row textarea:focus,
+.edit-form-row input:focus,
+.edit-form-row textarea:focus {
+  border-color: #79aec8;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-actions,
+.edit-form-actions {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.btn-save,
+.edit-btn-save {
+  background: #417690;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-save:hover,
+.edit-btn-save:hover {
+  background: #205067;
+}
+
+.edit-btn-cancel,
+.delete-btn-cancel {
+  margin-left: 10px;
+  text-decoration: none;
+  background: #eee;
+  color: #333;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.edit-btn-cancel:hover,
+.delete-btn-cancel:hover {
+  background: #ddd;
+}
+
+/* ✅ Delete Confirmation */
+.delete-confirm-container {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 25px;
+  margin-top: 10px;
+  margin-left: 20px;
+  max-width: 700px;
+  /* width: 255%; */
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.delete-confirm-container h1 {
+  font-size: 50px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #a41515;
+}
+
+.delete-warning {
+  background: #fff8e1;
+  border: 1px solid #ffe58f;
+  color: #8a6d3b;
+  padding: 12px 15px;
+  border-radius: 4px;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.delete-btn-confirm {
+  background: #ba2121;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-btn-confirm:hover {
+  background: #a41515;
+}
+
+/* ✅ Responsive Layout */
+@media (max-width: 768px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .result-table,
+  .team2-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .styled-form,
+  .edit-form {
+    max-width: 100%;
+    padding: 15px;
+    margin: 10px;
+  }
+
+  .form-row,
+  .edit-form-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-row label,
+  .edit-form-row label {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+
+  .btn-save,
+  .edit-btn-save,
+  .edit-btn-cancel {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+  }
+
+  .delete-confirm-container {
+    width: 95%;
+    margin: 10px auto;
+    padding: 15px;
+  }
+
+  .delete-confirm-container h1 {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .delete-actions {
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+}
+
+
+.member-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.member-image {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+}
+
+
+.member-link {
+  font-weight: 500;
+  color: #2a3c5e;
+  text-decoration: none;
+}
+
+.member-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,29 @@
+{% extends 'base.html'%}
+{% block title %}Student add{% endblock %}
+{% block content %}
+<div class="form-container">
+    <div class="form-box">
+        <h2>Online Admission Form</h2>
+        <form method = "post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>        
+{% endblock %}
+
+
+{% comment %} {% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+    <h2>Join Us</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+{% endblock %} {% endcomment %}

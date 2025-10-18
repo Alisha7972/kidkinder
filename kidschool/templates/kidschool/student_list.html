@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Student List (AJAX)</title>
+    {% load static %}
+  </head>
+  <body>
+    <h1>Student List (AJAX)</h1>
+
+    <!-- 🎓 Add Student Form -->
+    <h2>Add Student</h2>
+    <form id="student-form">
+      <input type="text" id="name" placeholder="Name" required />
+      <input type="number" id="age" placeholder="Age" required />
+      <input type="text" id="grade" placeholder="Grade" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <button type="submit">Add Student</button>
+    </form>
+    <hr />
+
+    <!-- 🎓 Student Table -->
+    <table border="1">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Grade</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody id="students-tbody"></tbody>
+    </table>
+
+    <script>
+      // ✅ CSRF helper
+      function getCookie(name) {
+        let cookieValue = null
+        if (document.cookie && document.cookie !== '') {
+          let cookies = document.cookie.split(';')
+          for (let cookie of cookies) {
+            cookie = cookie.trim()
+            if (cookie.startsWith(name + '=')) {
+              cookieValue = decodeURIComponent(cookie.substring(name.length + 1))
+              break
+            }
+          }
+        }
+        return cookieValue
+      }
+      
+      // ✅ Load students (NO delete button)
+      async function loadStudents() {
+        let res = await fetch('/students-admin/students/json/')
+        let data = await res.json()
+      
+        let tbody = document.getElementById('students-tbody')
+        tbody.innerHTML = ''
+      
+        data.students.forEach(function (student) {
+          let row = '<tr>' + '<td>' + student.id + '</td>' + '<td>' + student.name + '</td>' + '<td>' + student.age + '</td>' + '<td>' + student.grade + '</td>' + '<td>' + student.email + '</td>' + '</tr>'
+          tbody.innerHTML += row
+        })
+      }
+      
+      // ✅ Add student
+      document.getElementById('student-form').addEventListener('submit', async function (e) {
+        e.preventDefault()
+      
+        let name = document.getElementById('name').value
+        let age = document.getElementById('age').value
+        let grade = document.getElementById('grade').value
+        let email = document.getElementById('email').value
+      
+        let response = await fetch('/students-admin/students/add/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken')
+          },
+          body: JSON.stringify({ name: name, age: age, grade: grade, email: email })
+        })
+      
+        let data = await response.json()
+        if (data.success) {
+          loadStudents()
+          document.getElementById('student-form').reset()
+        } else {
+          alert('Error adding student')
+        }
+      })
+      
+      // ✅ Load on page start
+      loadStudents()
+    </script>
+  </body>
+</html>

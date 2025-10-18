@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid pt-5">
+  <div class="container">
+    <div class="text-center pb-2">
+      <p class="section-title px-5"><span class="px-2">Our Teachers</span></p>
+      <h1 class="mb-4">Meet Our Teachers</h1>
+    </div>
+
+    <div class="row">
+      {% for teacher in teachers %}
+        <div class="col-md-4  text-center team mb-5">
+          <div class="position-relative overflow-hidden mb-4" style="border-radius: 100%;">
+            
+            {# If teacher uploaded image → show it, else fallback to static/team-N.jpg #}
+            <img class="img-fluid w-100" 
+                 src="{% if teacher.image %}{{ teacher.image.url }}{% else %}{% static 'images/team-' %}{{ forloop.counter }}.jpg{% endif %}"
+                 alt="{{ teacher.name }}"
+                 data-toggle="modal"
+                 data-target="#teacherModal{{ teacher.id }}" />
+            
+            <div class="team-social d-flex align-items-center justify-content-center w-100 h-100 position-absolute">
+              {% if teacher.twitter %}
+                <a class="btn btn-outline-light text-center mr-2 px-0" style="width:38px;height:38px" href="{{ teacher.twitter }}"><i class="fab fa-twitter"></i></a>
+              {% endif %}
+              {% if teacher.facebook %}
+                <a class="btn btn-outline-light text-center mr-2 px-0" style="width:38px;height:38px" href="{{ teacher.facebook }}"><i class="fab fa-facebook-f"></i></a>
+              {% endif %}
+              {% if teacher.linkedin %}
+                <a class="btn btn-outline-light text-center px-0" style="width:38px;height:38px" href="{{ teacher.linkedin }}"><i class="fab fa-linkedin-in"></i></a>
+              {% endif %}
+            </div>
+          </div>
+          <h4>
+            <a href="#" data-toggle="modal" data-target="#teacherModal{{ teacher.id }}">
+              {{ teacher.name }}
+            </a>
+          </h4>
+          <i>{{ teacher.subject }}</i>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="teacherModal{{ teacher.id }}" tabindex="-1" role="dialog" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">{{ teacher.name }} — {{ teacher.subject }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body text-center">
+                <img class="img-fluid mb-3" 
+                     src="{% if teacher.image %}{{ teacher.image.url }}{% else %}{% static 'images/team-' %}{{ forloop.counter }}.jpg{% endif %}" 
+                     alt="{{ teacher.name }}" 
+                     style="max-height:250px;">
+                <p>{{ teacher.bio }}</p>
+              </div>
+              <div class="modal-footer">
+                {% if teacher.twitter %}<a href="{{ teacher.twitter }}" class="btn btn-sm btn-info">Twitter</a>{% endif %}
+                {% if teacher.facebook %}<a href="{{ teacher.facebook }}" class="btn btn-sm btn-primary">Facebook</a>{% endif %}
+                {% if teacher.linkedin %}<a href="{{ teacher.linkedin }}" class="btn btn-sm btn-dark">LinkedIn</a>{% endif %}
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}
